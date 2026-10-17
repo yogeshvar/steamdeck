@@ -1,0 +1,6 @@
+[submodule "decky-lock-theme"]
+	path = decky-lock-theme
+	url = git@github.com:yogeshvar/decky-lock-theme.git
+[submodule "steamdeck-scripts"]
+	path = steamdeck-scripts
+	url = git@github.com:yogeshvar/steamdeck-scripts.git
