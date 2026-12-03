@@ -1,0 +1,107 @@
+{
+    "name": "Glass Lock Screen",
+    "version": "v1.0",
+    "author": "Yogeshvar",
+    "target": ["Lock Screen", "Settings"],
+    "description": "Modern glassmorphism theme for Steam Deck lock screen",
+    "manifest_version": 4,
+    "inject": {
+        "shared.css": [
+            "SP"
+        ]
+    },
+    "patches": {
+        "Background Type": {
+            "default": "Image",
+            "type": "dropdown",
+            "values":{
+                "Default": {},
+                "Transparent": {
+                    "LockScreenContainerBackground/Transparent.css": [
+                      "SP"
+                    ]
+                  },
+                "Color": {
+                    "LockScreenContainerBackground/Color.css": [
+                      "SP"
+                    ]
+                  },
+                "Image": {
+                    "LockScreenContainerBackground/Image.css": [
+                      "SP"
+                    ]
+                  }
+            },"components": [
+                {
+                    "name": "Background Color Picker (Default: #1a1a1a)",
+                    "type": "color-picker",
+                    "on": "Color",
+                    "default": "#1a1a1a",
+                    "css_variable": "GLSContainerColor",
+                    "tabs": ["SP"]
+                },
+                {
+                    "name": "Background Image Picker",
+                    "type": "image-picker",
+                    "on": "Image",
+                    "default": "decky-lock-theme/LockScreenContainerBackground/default.gif",
+                    "css_variable": "GLSContainerImage",
+                    "tabs": ["SP"]
+                }
+            ]
+        },
+        "Pin Pad Style": {
+            "default": "Glass (Icons Only)",
+            "type": "dropdown",
+            "values":{
+                "Glass (Icons Only)": {},
+                "Standard (Icons + Numbers)": {
+                    "PinPad-Hybrid.css": [
+                      "SP"
+                    ]
+                  },
+                  "Numbers Only": {
+                    "PinPad-Numbers.css": [
+                      "SP"
+                    ]
+                  },
+                  "Icons Only": {
+                    "PinPad-Icons.css": [
+                      "SP"
+                    ]
+                  },
+                  "No Pin Pad (WARNING: Controller Input ONLY)": {
+                    "PinPad-None.css": [
+                      "SP"
+                    ]
+                  }
+            },"components": [
+                {
+                    "name": "Font Color Picker (Default: #fff)",
+                    "type": "color-picker",
+                    "on": "Numbers Only",
+                    "default": "#fff",
+                    "css_variable": "GLSFontColor",
+                    "tabs": ["SP"]
+                }
+            ]
+        },
+        "Button Shape": {
+            "default": "Box",
+            "type": "dropdown",
+            "values":{
+                "Box": {},
+                "Circle": {
+                    "ButtonShape-Circle.css": [
+                      "SP"
+                    ]
+                  },
+                "None": {
+                    "ButtonShape-None.css": [
+                      "SP"
+                    ]
+                  }
+            }
+        }
+    }
+}

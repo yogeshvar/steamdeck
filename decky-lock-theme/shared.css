@@ -1,0 +1,291 @@
+/* === Enhanced SteamOS Lock Screen === */
+:root {
+  --glass-bg: url("https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExYW9rOTFwaDBraDd2dThjZTd4dzdzcXU3MG04Z3FvbXZtaXJ2c3B4MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/SnVZO1N0Wo6u4/giphy.gif");
+  --accent-color: #1e88e5;
+  --glass-opacity: 0.15;
+  --animation-duration: 0.8s;
+  --reveal-delay: 1.5s;
+  
+  /* Glass Lock Screen CSS variables for theme customization */
+  --GLSContainerColor: #1a1a1a;
+  --GLSContainerImage: url("https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExYW9rOTFwaDBraDd2dThjZTd4dzdzcXU3MG04Z3FvbXZtaXJ2c3B4MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/SnVZO1N0Wo6u4/giphy.gif");
+  --GLSFontColor: #ffffff;
+}
+
+/* Main lock screen container with enhanced background */
+#Main > ._3rFFUJJVlS0W9hEA3hVEUa.Panel {
+  background: var(--glass-bg) center/cover no-repeat fixed !important;
+  backdrop-filter: blur(2px);
+}
+
+/* Enhanced timed reveal for main content */
+._1FxmNlnGGfU52UuU63ojqM > div,
+.aLaNwAEcdBFnXVdc4Nzix {
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  animation: slideInReveal var(--animation-duration) ease-out forwards;
+  animation-delay: var(--reveal-delay);
+}
+
+/* Avatar and user info section - no background effects */
+.aLaNwAEcdBFnXVdc4Nzix {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 15px;
+  max-width: fit-content;
+  margin: 0 auto;
+}
+
+/* Avatar image enhancement - small and round, no background effects */
+.aLaNwAEcdBFnXVdc4Nzix > div > img {
+  width: 60px !important;
+  height: 60px !important;
+  border-radius: 50%;
+  border: none !important;
+  box-shadow: none !important;
+  animation-delay: calc(var(--reveal-delay) + 0.2s);
+}
+
+/* Hide the text elements */
+._1Ewy74JD3THErSWk9wSliJ,
+._3aUT84qO5C3sjfj8G8hIKA,
+.vNjDQRABe6lwA6tOpBefX {
+  display: none !important;
+}
+
+/* PIN input dots container with blur effect */
+._3fJq6rBJ7S5sNtyQfIfgoF {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 20px 0;
+  padding: 15px 25px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 
+    0 6px 20px rgba(0, 0, 0, 0.2),
+    0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  backdrop-filter: blur(15px) saturate(1.2) !important;
+  border-radius: 25px !important;
+  width: fit-content !important;
+  margin: 20px auto !important;
+}
+
+/* PIN input dots - minimal styling */
+._3eHNjs62dIltuSUaqjGRh9 {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  border: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* Filled PIN dot state - minimal */
+._3eHNjs62dIltuSUaqjGRh9.filled {
+  background: white;
+  box-shadow: none;
+}
+
+/* Keypad container - no background blur, just layout */
+._2wl_hk5SjW9COBW6DRQrTf {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 20px;
+  padding: 0 !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  width: fit-content !important;
+  max-width: none !important;
+  margin: 20px auto;
+}
+
+/* Keypad layout positioning */
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(1) { grid-column: 1; grid-row: 1; } /* 1 */
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(2) { grid-column: 2; grid-row: 1; } /* 2 */
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(3) { grid-column: 3; grid-row: 1; } /* 3 */
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(4) { grid-column: 1; grid-row: 2; } /* 4 */
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(5) { grid-column: 2; grid-row: 2; } /* 5 */
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(6) { grid-column: 3; grid-row: 2; } /* 6 */
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(7) { grid-column: 1; grid-row: 3; } /* 7 */
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(8) { grid-column: 2; grid-row: 3; } /* 8 */
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(9) { grid-column: 3; grid-row: 3; } /* 9 */
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(10) { grid-column: 2; grid-row: 4; } /* 0 */
+
+/* Minimal keypad buttons - focus on controller glyphs */
+._2c4Hz8Y8kYqeq1W1Jeq52q {
+  opacity: 0;
+  transform: scale(0.8);
+  animation: keypadButtonReveal 0.4s ease-out forwards;
+  background: none !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  width: 80px !important;
+  height: 80px !important;
+  cursor: pointer;
+  position: relative !important;
+}
+
+/* Glass effects for default Glass (Icons Only) mode - no blur */
+._2c4Hz8Y8kYqeq1W1Jeq52q:not([class*="pinpad-"]) {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  backdrop-filter: none !important;
+  border-radius: 12px !important;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Hide the number text completely */
+._2c4Hz8Y8kYqeq1W1Jeq52q::before {
+  display: none !important;
+}
+
+/* Staggered animation delays for keypad buttons */
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(1) { animation-delay: calc(var(--reveal-delay) + 0.3s); }
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(2) { animation-delay: calc(var(--reveal-delay) + 0.35s); }
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(3) { animation-delay: calc(var(--reveal-delay) + 0.4s); }
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(4) { animation-delay: calc(var(--reveal-delay) + 0.45s); }
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(5) { animation-delay: calc(var(--reveal-delay) + 0.5s); }
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(6) { animation-delay: calc(var(--reveal-delay) + 0.55s); }
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(7) { animation-delay: calc(var(--reveal-delay) + 0.6s); }
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(8) { animation-delay: calc(var(--reveal-delay) + 0.65s); }
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(9) { animation-delay: calc(var(--reveal-delay) + 0.7s); }
+._2c4Hz8Y8kYqeq1W1Jeq52q:nth-child(10) { animation-delay: calc(var(--reveal-delay) + 0.75s); }
+
+/* Default hover effects */
+._2c4Hz8Y8kYqeq1W1Jeq52q:hover {
+  transform: scale(1.1) !important;
+}
+
+._2c4Hz8Y8kYqeq1W1Jeq52q:hover > img {
+  transform: translate(-50%, -50%) scale(1.2) !important;
+}
+
+/* Default active state */
+._2c4Hz8Y8kYqeq1W1Jeq52q:active {
+  transform: scale(0.95) !important;
+}
+
+._2c4Hz8Y8kYqeq1W1Jeq52q:active > img {
+  transform: translate(-50%, -50%) scale(1.1) !important;
+}
+
+/* Glass button hover effects - only for default mode */
+._2c4Hz8Y8kYqeq1W1Jeq52q:not([class*="pinpad-"]):hover {
+  transform: scale(1.05) !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+}
+
+._2c4Hz8Y8kYqeq1W1Jeq52q:not([class*="pinpad-"]):hover > img {
+  filter: brightness(1.2) contrast(1.1) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3)) !important;
+  transform: translate(-50%, -50%) scale(1.2) !important;
+}
+
+/* Glass button active state - only for default mode */
+._2c4Hz8Y8kYqeq1W1Jeq52q:not([class*="pinpad-"]):active {
+  transform: scale(0.98) !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    inset 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+._2c4Hz8Y8kYqeq1W1Jeq52q:not([class*="pinpad-"]):active > img {
+  filter: brightness(1.1) contrast(1.05) drop-shadow(0 1px 4px rgba(0, 0, 0, 0.4)) !important;
+  transform: translate(-50%, -50%) scale(1.1) !important;
+}
+
+/* Controller glyph icons with glass effect */
+._2c4Hz8Y8kYqeq1W1Jeq52q > img {
+  width: 40px !important;
+  height: 40px !important;
+  filter: brightness(1.4) contrast(1.3) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4)) !important;
+  opacity: 0.9 !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+
+
+/* === KEYFRAMES === */
+@keyframes slideInReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+@keyframes keypadButtonReveal {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Pulse animation for focused elements */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(30, 136, 229, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(30, 136, 229, 0); }
+}
+
+/* Add pulse to focused button - no color effects */
+._2c4Hz8Y8kYqeq1W1Jeq52q:focus {
+  outline: none !important;
+}
+
+._2c4Hz8Y8kYqeq1W1Jeq52q:focus > img {
+  transform: scale(1.1) !important;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+  ._2wl_hk5SjW9COBW6DRQrTf {
+    gap: 15px;
+    max-width: 240px;
+  }
+  
+  ._2c4Hz8Y8kYqeq1W1Jeq52q {
+    width: 60px !important;
+    height: 60px !important;
+  }
+  
+  ._2c4Hz8Y8kYqeq1W1Jeq52q > img {
+    width: 36px !important;
+    height: 36px !important;
+  }
+}
